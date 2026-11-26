@@ -722,6 +722,23 @@
     html.lg-lock, html.lg-lock body { overflow: hidden !important; }
     html.lg-lock body { overscroll-behavior: none; }
 
+    /* ---- Pillola "Nuovo": vetro rosa lucido ---- */
+    .lg-new {
+      display: inline-block; padding: .15rem .7rem; border-radius: 999px;
+      font-size: .68rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; line-height: 1.25;
+      color: #be123c;
+      background: linear-gradient(180deg, rgba(251,113,133,.34), rgba(244,63,94,.16));
+      border: 1px solid rgba(251,113,133,.55);
+      box-shadow: 0 0 12px rgba(244,63,94,.25), inset 0 1px 0 rgba(255,255,255,.70);
+      -webkit-backdrop-filter: blur(8px) saturate(170%); backdrop-filter: blur(8px) saturate(170%);
+    }
+    html.dark .lg-new {
+      color: #ffd1da;
+      background: linear-gradient(180deg, rgba(251,113,133,.40), rgba(244,63,94,.22));
+      border-color: rgba(251,113,133,.60);
+      box-shadow: 0 0 14px rgba(244,63,94,.35), inset 0 1px 0 rgba(255,255,255,.35);
+    }
+
     /* =====================================================================
        LIQUID GLASS  (strato solo grafico: per disattivarlo basta togliere
        la classe "glass" dal tag body)
@@ -2154,6 +2171,14 @@
     let notices = [];
     let noticesLoaded = false;
     let currentFilter = 'all';
+    // "Nuovo": il badge dura 3 giorni, la comparsa automatica in Novità 7 giorni
+    const NEW_BADGE_DAYS = 3;
+    const NEW_IN_NEWS_DAYS = 7;
+    function isNoticeNew(n, days) {
+    const ts = n.displayDate ? new Date(n.displayDate).getTime() : n.timestamp;
+    const now = Date.now();
+    return !!ts && ts <= now + 86400000 && (now - ts) <= days * 86400000;
+    }
     let currentSearch = '';
     let isAdminLoggedIn = false;
     let showArchived = false;     
@@ -4590,6 +4615,9 @@
     } else if (currentFilter === 'corsi') {
     // Mostra sia 'corsi' generici che tutte le sottocategorie in modo sicuro
     matchesCategory = cats.includes('corsi') || cats.some(c => typeof c === 'string' && c.startsWith('corsi_'));
+    } else if (currentFilter === 'news') {
+    // Novità: le notizie con categoria Novità + tutte quelle pubblicate negli ultimi 7 giorni
+    matchesCategory = cats.includes('news') || isNoticeNew(n, NEW_IN_NEWS_DAYS);
     } else {
     // Match ESATTO per le sottocategorie (es. 'corsi_artistico')
     matchesCategory = cats.includes(currentFilter);
@@ -4686,11 +4714,9 @@
     badgesHtml += `<span class="px-2.5 py-0.5 rounded-md text-xs font-bold uppercase tracking-wide border ${badgeStyle} mr-1 mb-1">${catData.label}</span>`;
     });
 
-    // Badge "Nuovo": data mostrata sulla card negli ultimi 7 giorni
-    const _shownTs = n.displayDate ? new Date(n.displayDate).getTime() : n.timestamp;
-    const _nowTs = Date.now();
-    if (_shownTs && _shownTs <= _nowTs + 86400000 && (_nowTs - _shownTs) <= 7 * 86400000) {
-    badgesHtml += `<span class="px-2 py-0.5 rounded-md text-xs font-bold uppercase tracking-wide bg-rose-500 text-white mr-1 mb-1">Nuovo</span>`;
+    // Badge "Nuovo": data mostrata sulla card negli ultimi 3 giorni
+    if (isNoticeNew(n, NEW_BADGE_DAYS)) {
+    badgesHtml += `<span class="lg-new mr-1 mb-1">Nuovo</span>`;
     }
 
     // Calcolo euristico per "Leggi di più": se testo lungo (>130 car) o più di 3 a capo
