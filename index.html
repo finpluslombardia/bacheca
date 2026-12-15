@@ -5577,7 +5577,8 @@
     dlHtml = `<a href="${url}" target="_blank" class="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg font-semibold text-sm transition w-full mt-2 shadow"><i data-lucide="download" class="w-4 h-4"></i> Apri / Scarica${allAttachments.length > 1 ? ' Allegato '+(idx+1) : ''}</a>`;
     }
 
-    return `<div class="rounded-lg overflow-hidden border border-slate-200">${previewHtml}${dlHtml}</div>`;
+    // Solo pulsante, nessuna anteprima (la notizia resta compatta)
+    return `<div>${dlHtml.replace(" mt-2 shadow", " shadow")}</div>`;
     }
 
     const previewBox = document.getElementById('viewNoticePreviewBox');
