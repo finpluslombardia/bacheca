@@ -1942,6 +1942,10 @@
     <div id="slotLinkInput_2" class="hidden"><input type="url" id="attachUrl_2" placeholder="https://drive.google.com/..." class="w-full border border-gray-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none"></div>
     </div>
     </div>
+    <div class="mt-2 flex items-center gap-2">
+    <label for="attachMode" class="text-xs font-bold text-slate-500 uppercase shrink-0">Visualizzazione</label>
+    <select id="attachMode" class="flex-1 text-sm border border-gray-300 rounded-lg px-2 py-1.5 bg-white"><option value="button">Solo pulsante (compatto)</option><option value="full">Anteprima completa + pulsante</option></select>
+    </div>
     <div class="flex gap-2 mt-2">
     <button type="button" onclick="addAttachSlot()" id="addAttachSlotBtn" class="text-xs text-blue-600 font-bold flex items-center gap-1 hover:text-blue-800 transition bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-full w-max"><i data-lucide="plus" class="w-3 h-3"></i> Aggiungi allegato</button>
     </div>
@@ -5409,6 +5413,7 @@
     if (notice.imageUrl) document.getElementById('currentCoverBadge').classList.remove('hidden'); else document.getElementById('currentCoverBadge').classList.add('hidden');
     showCoverFocus(notice.imageUrl || null, notice.coverPos);
     tablesDraft = normalizeTablesDraft(notice.tables); renderTablesEditor();
+    document.getElementById('attachMode').value = notice.attachMode === 'full' ? 'full' : 'button';
     if (notice.contentImageUrl) document.getElementById('currentContentImgBadge').classList.remove('hidden'); else document.getElementById('currentContentImgBadge').classList.add('hidden');
     // Popola slot allegati esistenti
     const savedAtts = notice.attachments || (notice.attachmentUrl ? [notice.attachmentUrl] : []);
@@ -5557,6 +5562,8 @@
     noticeData.attachmentUrl = null;
     noticeData.attachments = [];
     }
+
+    noticeData.attachMode = document.getElementById('attachMode').value === 'full' ? 'full' : 'button';
 
     // Gestione Sondaggio
     if (document.getElementById('newPollToggle').checked) {
@@ -5772,7 +5779,10 @@
     dlHtml = `<a href="${url}" target="_blank" class="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 text-white py-2 px-4 rounded-lg font-semibold text-sm transition w-full mt-2 shadow"><i data-lucide="download" class="w-4 h-4"></i> Apri / Scarica${allAttachments.length > 1 ? ' Allegato '+(idx+1) : ''}</a>`;
     }
 
-    // Solo pulsante, nessuna anteprima (la notizia resta compatta)
+    // Modalita' scelta dall'admin: anteprima completa oppure solo pulsante (compatto)
+    if (notice.attachMode === 'full') {
+    return `<div class="rounded-lg overflow-hidden border border-slate-200">${previewHtml}${dlHtml}</div>`;
+    }
     return `<div>${dlHtml.replace(" mt-2 shadow", " shadow")}</div>`;
     }
 
@@ -6018,6 +6028,7 @@
     
     // Reset Tabelle
     tablesDraft = []; renderTablesEditor();
+    document.getElementById('attachMode').value = 'button';
 
     // Reset Sondaggio
     document.getElementById('newPollToggle').checked = false;
