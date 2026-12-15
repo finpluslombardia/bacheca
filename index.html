@@ -979,6 +979,21 @@
       body.glass .card h3 { font-size: 1.05rem; }
     }
 
+    /* ---- Finestra degli orari su mobile: proporzioni piu' leggere ---- */
+    @media (max-width: 639px) {
+      body.glass #scheduleModal > div > .p-5 { padding: .7rem 1rem; }
+      body.glass #scheduleModalTitle { font-size: 1rem; }
+      body.glass #scheduleModal > div > .p-5 svg { width: 1.2rem; height: 1.2rem; }
+      body.glass #scheduleModal > div > .p-6 { padding: .6rem .9rem 1rem; }
+      body.glass .sch-status { font-size: .78rem; padding: .45rem .75rem; gap: .5rem; margin-bottom: .35rem; line-height: 1.35; }
+      body.glass .sch-dot { width: .5rem; height: .5rem; }
+      body.glass .sch-row { padding: .45rem .2rem; gap: .25rem; }
+      body.glass .sch-day, body.glass .sch-future .sch-day { font-size: .82rem; }
+      body.glass .sch-chip { font-size: .72rem; padding: .1rem .45rem; }
+      body.glass .sch-today { margin: .1rem -.4rem; padding-left: .6rem; padding-right: .6rem; }
+      body.glass .sch-note { font-size: .74rem; padding: .5rem .7rem; margin-top: .6rem; }
+    }
+
     /* ---- Footer e pagine su mobile: proporzioni piu' leggere ---- */
     @media (max-width: 639px) {
       body.glass div.bg-slate-800.text-white.py-12 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
