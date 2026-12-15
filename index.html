@@ -723,37 +723,61 @@
     html.lg-lock body { overscroll-behavior: none; }
 
     /* ---- Pillola "Nuovo": vetro rosa lucido ---- */
-    /* ---- Tabelle integrate nelle notizie (orari, variazioni, tariffe) ---- */
-    .nt-wrap { margin: 1.5rem 0; }
-    .nt-title { font-weight: 700; font-size: 1.05rem; color: #1e3a8a; margin-bottom: .6rem; line-height: 1.3; }
-    .nt-note { font-size: .8rem; color: #64748b; margin-top: .5rem; line-height: 1.4; }
+    /* ---- Tabelle integrate nelle notizie (orari, variazioni, tariffe, corsi) ---- */
+    .nt-wrap { margin: 1.5rem 0; --nt-h1: #4a7be8; --nt-h2: #3560d4; --nt-t: #1e3a8a; --nt-td: #bfdbfe; }
+    .nt-acc-green { --nt-h1: #34b38a; --nt-h2: #1f9a72; --nt-t: #0f766e; --nt-td: #6ee7b7; }
+    .nt-acc-orange { --nt-h1: #f59a3c; --nt-h2: #ea7a12; --nt-t: #c2570c; --nt-td: #fdba74; }
+    .nt-acc-violet { --nt-h1: #8b6cf0; --nt-h2: #6d4fd8; --nt-t: #5b3fc4; --nt-td: #c4b5fd; }
+    .nt-title { font-weight: 700; font-size: 1.05rem; color: var(--nt-t); margin-bottom: .6rem; line-height: 1.3; }
+    .nt-title small { font-size: .8rem; font-weight: 600; color: #475569; margin-left: .35rem; }
     .nt-scroll { border-radius: 1rem; border: 1px solid rgba(148,163,184,.38); overflow: hidden; background: rgba(255,255,255,.6); box-shadow: 0 4px 18px rgba(31,45,100,.07), inset 0 1px 0 rgba(255,255,255,.8); }
     .nt-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
-    .nt-table th { text-align: left; font-weight: 600; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: linear-gradient(180deg, #4a7be8, #3560d4); padding: .7rem .95rem; }
+    .nt-table th { text-align: left; font-weight: 600; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: #fff; background: linear-gradient(180deg, var(--nt-h1), var(--nt-h2)); padding: .7rem .95rem; }
     .nt-table td { padding: .62rem .95rem; border-top: 1px solid rgba(148,163,184,.25); color: #334155; vertical-align: top; }
-    .nt-table td:first-child { font-weight: 600; color: #0f172a; }
-    .nt-table tbody tr:nth-child(even) { background: rgba(59,111,224,.05); }
+    .nt-table td > div + div { margin-top: .2rem; }
+    .nt-table:not(.nt-grid) td:first-child { font-weight: 600; color: #0f172a; }
+    .nt-table:not(.nt-grid) tbody tr:nth-child(even) { background: rgba(59,111,224,.05); }
+    .nt-grid th, .nt-grid td { text-align: center; }
+    .nt-grid td + td, .nt-grid th + th { border-left: 1px solid rgba(148,163,184,.25); }
+    .nt-grid th + th { border-left-color: rgba(255,255,255,.22); }
+    .nt-grid td { font-variant-numeric: tabular-nums; }
     .nt-flag { display: inline-block; padding: .05rem .6rem; border-radius: 999px; font-size: .82rem; font-weight: 600; background: rgba(244,63,94,.12); color: #be123c; border: 1px solid rgba(244,63,94,.3); }
-    html.dark .nt-title { color: #bfdbfe; }
-    html.dark .nt-note { color: #94a3b8; }
+    .nt-foot { margin-top: .6rem; display: flex; flex-direction: column; align-items: flex-end; gap: .1rem; font-size: .82rem; color: #475569; line-height: 1.4; text-align: right; }
+    .nt-foot .nt-fl { width: 100%; max-width: 20rem; display: flex; justify-content: space-between; gap: 1.5rem; }
+    .nt-foot .nt-fl b { font-weight: 600; color: #0f172a; }
+    .nt-foot .nt-f0 { font-weight: 700; color: #0f172a; }
+    html.dark .nt-title { color: var(--nt-td); }
+    html.dark .nt-title small { color: #94a3b8; }
+    html.dark .nt-foot { color: #94a3b8; }
+    html.dark .nt-foot .nt-fl b, html.dark .nt-foot .nt-f0 { color: #f1f5f9; }
     html.dark .nt-scroll { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.14); box-shadow: 0 4px 18px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.08); }
-    html.dark .nt-table th { background: linear-gradient(180deg, #3a5fc4, #2b49a0); }
+    html.dark .nt-table th { background: linear-gradient(180deg, color-mix(in srgb, var(--nt-h1) 78%, #0b1230), color-mix(in srgb, var(--nt-h2) 78%, #0b1230)); }
     html.dark .nt-table td { color: #e2e8f0; border-top-color: rgba(255,255,255,.1); }
-    html.dark .nt-table td:first-child { color: #fff; }
-    html.dark .nt-table tbody tr:nth-child(even) { background: rgba(255,255,255,.04); }
+    html.dark .nt-table:not(.nt-grid) td:first-child { color: #fff; }
+    html.dark .nt-table:not(.nt-grid) tbody tr:nth-child(even) { background: rgba(255,255,255,.04); }
+    html.dark .nt-grid td + td { border-left-color: rgba(255,255,255,.1); }
     html.dark .nt-flag { background: rgba(251,113,133,.18); color: #ffd1da; border-color: rgba(251,113,133,.45); }
     @media (max-width: 640px) {
+      .nt-wrap { margin: 1.1rem 0; }
+      .nt-title { font-size: .95rem; margin-bottom: .45rem; }
+      .nt-title small { font-size: .72rem; }
+      .nt-table { font-size: .84rem; }
       .nt-table, .nt-table tbody, .nt-table tr, .nt-table td { display: block; width: 100%; box-sizing: border-box; }
       .nt-table thead { display: none; }
-      .nt-table tr { padding: .7rem .95rem; border-top: 1px solid rgba(148,163,184,.3); }
+      .nt-table tr { padding: .55rem .85rem; border-top: 1px solid rgba(148,163,184,.3); }
       .nt-table tbody tr:first-child { border-top: 0; }
-      .nt-table td { border: 0; padding: .18rem 0; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; text-align: right; }
-      .nt-table td::before { content: attr(data-label); flex-shrink: 0; text-align: left; font-size: .68rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: #64748b; }
-      .nt-table td:first-child { display: block; text-align: left; font-size: 1rem; padding-bottom: .35rem; }
-      .nt-table td:first-child::before { display: none; }
+      .nt-table td, .nt-grid td { border: 0 !important; padding: .14rem 0; display: flex; align-items: baseline; gap: 0; text-align: right; }
+      .nt-table td > div { margin: 0 !important; }
+      .nt-table td > div + div::before { content: "·"; color: #94a3b8; padding: 0 .45rem; }
+      .nt-table td::before { content: attr(data-label); flex-shrink: 0; margin-right: 1rem; text-align: left; font-size: .62rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: #64748b; }
+      .nt-table td > div:first-of-type { margin-left: auto !important; }
+      .nt-table:not(.nt-grid) td:first-child { display: block; text-align: left; font-size: .9rem; padding-bottom: .25rem; }
+      .nt-table:not(.nt-grid) td:first-child::before { display: none; }
       .nt-table td.nt-empty { display: none; }
       html.dark .nt-table tr { border-top-color: rgba(255,255,255,.1); }
       html.dark .nt-table td::before { color: #94a3b8; }
+      .nt-foot { font-size: .76rem; }
+      .nt-foot .nt-fl { max-width: none; }
     }
 
     .lg-new {
@@ -952,6 +976,65 @@
       body.glass .faq-item summary { font-size: 0.9rem; padding: 0.8rem 1rem; }
       body.glass #viewNoticeTitle { font-size: 1.2rem; margin-bottom: 1rem; }
       body.glass .card h3 { font-size: 1.05rem; }
+    }
+
+    /* ---- Footer e pagine su mobile: proporzioni piu' leggere ---- */
+    @media (max-width: 639px) {
+      body.glass div.bg-slate-800.text-white.py-12 { padding-top: 1.25rem; padding-bottom: 1.25rem; }
+      body.glass div.bg-slate-800.text-white.py-12 .mb-10 { margin-bottom: 1.1rem; flex-direction: row; align-items: center; gap: .5rem; }
+      body.glass div.bg-slate-800.text-white.py-12 .mb-10 > .relative { flex: 1 1 auto; width: auto; }
+      body.glass div.bg-slate-800.text-white.py-12 .mb-10 > .relative > svg { top: 50%; transform: translateY(-50%); left: .9rem; width: 1rem; height: 1rem; }
+      body.glass #footerSearchInput { padding: .6rem 1rem .6rem 2.4rem; font-size: .85rem; }
+      body.glass div.bg-slate-800.text-white.py-12 .mb-10 > button { flex: 0 0 auto; width: auto; padding: .6rem .9rem; font-size: .8rem; border-radius: 999px !important; }
+      body.glass div.bg-slate-800.text-white.py-12 .mb-10 > button svg { width: 1rem; height: 1rem; }
+      body.glass div.bg-slate-800.text-white.py-12 .grid { gap: 1.1rem; }
+      body.glass div.bg-slate-800.text-white.py-12 .grid h4 { font-size: .95rem; margin-bottom: .1rem; }
+      body.glass div.bg-slate-800.text-white.py-12 .grid > div { gap: .5rem; }
+      body.glass div.bg-slate-800.text-white.py-12 .grid > div:nth-child(1) > div { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: .5rem 1.1rem; font-size: .82rem; }
+      body.glass div.bg-slate-800.text-white.py-12 .grid > div:nth-child(2) > div { gap: .35rem; font-size: .82rem; }
+      body.glass div.bg-slate-800.text-white.py-12 .grid > div:nth-child(2) .text-xs { font-size: .7rem; }
+      body.glass div.bg-slate-800.text-white.py-12 .grid > div:nth-child(3) { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+      body.glass div.bg-slate-800.text-white.py-12 .grid > div:nth-child(3) > h4 { flex-basis: 100%; text-align: center; }
+      body.glass div.bg-slate-800.text-white.py-12 .grid > div:nth-child(3) > a { width: auto; flex: 0 0 auto; padding: .45rem .85rem; font-size: .8rem; border-radius: 999px; }
+      body.glass div.bg-slate-800.text-white.py-12 .grid > div:nth-child(3) > a svg { width: 1rem; height: 1rem; }
+      body.glass div.bg-slate-800.text-white.py-12 .grid > div:nth-child(4) > div { gap: .75rem; }
+      body.glass div.bg-slate-800.text-white.py-12 .grid > div:nth-child(4) > div > a { padding: .5rem; }
+      body.glass div.bg-slate-800.text-white.py-12 .grid > div:nth-child(4) > div > a svg { width: 1rem; height: 1rem; }
+      body.glass footer.bg-slate-100 { padding-top: 1rem; padding-bottom: 1rem; font-size: .68rem; }
+      body.glass .contact-card { padding: .9rem 1rem; }
+      body.glass .contact-card.space-y-5 > * + * { margin-top: .9rem; }
+      body.glass .page-panel { margin-bottom: .8rem; }
+    }
+
+    /* ---- Notizia aperta su mobile: proporzioni piu' leggere ---- */
+    @media (max-width: 639px) {
+      body.glass #viewNoticeInnerContainer > .absolute.top-4 { top: .6rem; right: .6rem; gap: .4rem; }
+      body.glass #viewNoticeInnerContainer > .absolute.top-4 > button { padding: .45rem; }
+      body.glass #viewNoticeCover { height: 8.5rem; }
+      body.glass #viewNoticeInnerContainer .overflow-y-auto > .p-5 { padding: 1rem 1.1rem 1.25rem; }
+      body.glass #viewNoticeCategoriesContainer { gap: .5rem; margin-bottom: .6rem; }
+      body.glass #viewNoticeDateContainer { margin-bottom: .35rem; }
+      body.glass #viewNoticeTitle { font-size: 1.15rem; line-height: 1.25; margin-bottom: .7rem; }
+      body.glass #viewNoticeContent { font-size: .95rem; line-height: 1.55; margin-bottom: 1rem; }
+      body.glass #viewNoticeContent h1, body.glass #viewNoticeContent h2 { font-size: 1.15rem; margin-top: 1rem; }
+      body.glass #viewNoticeContent h3 { font-size: 1rem; margin-top: .8rem; }
+      body.glass #viewNoticeContent p { margin-bottom: .45em; }
+      body.glass #viewNoticeContentImgContainer { margin-bottom: 1rem; }
+      body.glass #viewNoticeAttachmentContainer, body.glass #viewNoticePollContainer { margin-top: 1rem; padding-top: .9rem; }
+    }
+
+    /* ---- Card della home su mobile: piu' compatte, piu' notizie a schermo ---- */
+    @media (max-width: 639px) {
+      body.glass #noticesGrid { gap: .75rem; }
+      body.glass #noticesGrid .card-image-container { height: 112px; }
+      body.glass #noticesGrid .card-preview-container { height: 150px; margin-top: 8px; }
+      body.glass #noticesGrid .card > div.p-4 { padding: .7rem .85rem .6rem; }
+      body.glass #noticesGrid .card > div.p-4 > div:first-child { margin-bottom: .4rem; }
+      body.glass #noticesGrid .card h3 { font-size: .95rem; margin-bottom: .25rem; }
+      body.glass #noticesGrid .card .line-clamp-3 { -webkit-line-clamp: 2; font-size: .82rem; line-height: 1.45; }
+      body.glass #noticesGrid .card .html-content-view { margin-bottom: .25rem; }
+      body.glass #noticesGrid .card .html-content-view .absolute { font-size: .82rem; line-height: 1.45; }
+      body.glass #noticesGrid .card > div:last-child { padding: .4rem .85rem; font-size: .7rem; }
     }
 
     /* Titolo della notizia aperta: proporzionato al testo */
@@ -1946,7 +2029,7 @@
     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
     <label class="text-sm font-bold text-gray-800 flex items-center gap-2"><i data-lucide="table" class="w-4 h-4 text-blue-600"></i> Tabelle (Opzionale)</label>
     <div class="flex items-center gap-2">
-    <select id="tblPreset" class="text-xs border border-gray-300 rounded-lg px-2 py-1.5 bg-white"><option value="vuota">Tabella vuota</option><option value="orari">Orari (Giorno / Corsi / Nuoto libero)</option><option value="tariffe">Tariffe (Servizio / Prezzo)</option></select>
+    <select id="tblPreset" class="text-xs border border-gray-300 rounded-lg px-2 py-1.5 bg-white"><option value="vuota">Tabella vuota</option><option value="orari">Orari (Giorno / Corsi / Nuoto libero)</option><option value="corso">Corso (Lun–Sab, più orari al giorno)</option><option value="tariffe">Tariffe (Servizio / Prezzo)</option></select>
     <button type="button" id="tblAddBtn" class="text-xs text-blue-600 font-bold flex items-center gap-1 hover:text-blue-800 transition bg-blue-100 px-3 py-1.5 rounded-full"><i data-lucide="plus" class="w-3 h-3"></i> Aggiungi tabella</button>
     </div>
     </div>
@@ -3864,22 +3947,32 @@
     }
 
     // ---- Tabelle integrate nelle notizie ----
-    // Struttura salvata: tables: [{ title, note, cols:[...], rows:[{ c:[...] }] }]  (Firestore non accetta array annidati)
+    // Struttura salvata: tables: [{ title, sub, note, layout:'rows'|'grid', accent, cols:[...], rows:[{ c:[...] }] }]  (Firestore non accetta array annidati)
+    // Nelle celle e nella nota ogni riga di testo e' una riga a se'; nella nota "Etichetta | valore" crea una riga a due colonne.
     function escTbl(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])); }
     function getNoticeTables(n) { return (n && Array.isArray(n.tables) ? n.tables : []).filter(t => t && Array.isArray(t.cols) && Array.isArray(t.rows)); }
+    const NT_ACCENTS = ['blue', 'green', 'orange', 'violet'];
+    function ntLines(v) { return String(v == null ? '' : v).split('\n').map(x => x.trim()).filter(Boolean); }
     function buildTablesHtml(n) {
     return getNoticeTables(n).map(t => {
     const cols = t.cols.map(escTbl);
+    const grid = t.layout === 'grid';
+    const acc = NT_ACCENTS.includes(t.accent) && t.accent !== 'blue' ? ' nt-acc-' + t.accent : '';
     const head = `<thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead>`;
     const body = t.rows.map(r => {
     const cells = Array.isArray(r.c) ? r.c : [];
     return `<tr>${cols.map((c, i) => {
-    const v = String(cells[i] == null ? '' : cells[i]).trim();
-    const flag = /^(chiuso|in pausa|sospeso|non attivo|annullato)/i.test(v);
-    return `<td data-label="${c}"${v ? '' : ' class="nt-empty"'}>${v ? (flag ? `<span class="nt-flag">${escTbl(v)}</span>` : escTbl(v)) : ''}</td>`;
+    const lines = ntLines(cells[i]);
+    const inner = lines.map(l => `<div>${/^(chiuso|in pausa|sospeso|non attivo|annullato)/i.test(l) ? `<span class="nt-flag">${escTbl(l)}</span>` : escTbl(l)}</div>`).join('');
+    return `<td data-label="${c}"${lines.length ? '' : ' class="nt-empty"'}>${inner}</td>`;
     }).join('')}</tr>`;
     }).join('');
-    return `<div class="nt-wrap">${t.title ? `<div class="nt-title">${escTbl(t.title)}</div>` : ''}<div class="nt-scroll"><table class="nt-table">${head}<tbody>${body}</tbody></table></div>${t.note ? `<div class="nt-note">${escTbl(t.note)}</div>` : ''}</div>`;
+    const foot = ntLines(t.note).map((l, i) => {
+    const p = l.split('|');
+    if (p.length > 1) return `<div class="nt-fl"><span>${escTbl(p[0].trim())}</span><b>${escTbl(p.slice(1).join('|').trim())}</b></div>`;
+    return `<div class="${i === 0 ? 'nt-f0' : ''}">${escTbl(l)}</div>`;
+    }).join('');
+    return `<div class="nt-wrap${acc}">${t.title ? `<div class="nt-title">${escTbl(t.title)}${t.sub ? `<small>${escTbl(t.sub)}</small>` : ''}</div>` : ''}<div class="nt-scroll"><table class="nt-table${grid ? ' nt-grid' : ''}">${head}<tbody>${body}</tbody></table></div>${foot ? `<div class="nt-foot">${foot}</div>` : ''}</div>`;
     }).join('');
     }
     function renderNoticeTables(n, hide) {
@@ -3887,40 +3980,56 @@
     const h = hide ? '' : buildTablesHtml(n);
     c.innerHTML = h; c.classList.toggle('hidden', !h);
     }
-    const NT_PRINT_CSS = `.nt-wrap{margin:1em 0;break-inside:avoid}.nt-title{font-weight:700;font-size:15pt;color:#1e3a8a;margin-bottom:6px}.nt-note{font-size:10pt;color:#64748b;margin-top:6px}.nt-scroll{border:1px solid #cbd5e1;border-radius:10px;overflow:hidden}.nt-table{width:100%;border-collapse:collapse;font-size:12pt}.nt-table th{text-align:left;font-size:9.5pt;text-transform:uppercase;letter-spacing:.05em;color:#fff;background:#3560d4;padding:7px 10px}.nt-table td{padding:6px 10px;border-top:1px solid #e2e8f0;color:#334155}.nt-table td:first-child{font-weight:600;color:#0f172a}.nt-table tbody tr:nth-child(even){background:#f1f5fd}.nt-flag{font-weight:600;color:#be123c}`;
+    const NT_PRINT_CSS = `.nt-wrap{margin:1em 0;break-inside:avoid;--h1:#3560d4;--tt:#1e3a8a}.nt-acc-green{--h1:#1f9a72;--tt:#0f766e}.nt-acc-orange{--h1:#ea7a12;--tt:#c2570c}.nt-acc-violet{--h1:#6d4fd8;--tt:#5b3fc4}.nt-title{font-weight:700;font-size:15pt;color:var(--tt);margin-bottom:6px}.nt-title small{font-size:11pt;color:#475569;margin-left:6px}.nt-scroll{border:1px solid #cbd5e1;border-radius:10px;overflow:hidden}.nt-table{width:100%;border-collapse:collapse;font-size:12pt}.nt-table th{text-align:left;font-size:9.5pt;text-transform:uppercase;letter-spacing:.05em;color:#fff;background:var(--h1);padding:7px 10px}.nt-table td{padding:6px 10px;border-top:1px solid #e2e8f0;color:#334155;vertical-align:top}.nt-table td>div+div{margin-top:2px}.nt-table:not(.nt-grid) td:first-child{font-weight:600;color:#0f172a}.nt-table:not(.nt-grid) tbody tr:nth-child(even){background:#f1f5fd}.nt-grid th,.nt-grid td{text-align:center}.nt-grid td+td{border-left:1px solid #e2e8f0}.nt-flag{font-weight:600;color:#be123c}.nt-foot{margin-top:6px;text-align:right;font-size:10.5pt;color:#475569}.nt-foot .nt-fl{margin-left:auto;max-width:260px;display:flex;justify-content:space-between;gap:20px}.nt-foot b{color:#0f172a}.nt-f0{font-weight:700;color:#0f172a}`;
 
     let tablesDraft = [];
-    const TBL_PRESETS = { vuota: { cols: ['Colonna 1', 'Colonna 2', 'Colonna 3'], rows: 2 }, orari: { cols: ['Giorno', 'Corsi', 'Nuoto libero'], rows: 3 }, tariffe: { cols: ['Servizio', 'Prezzo'], rows: 3 } };
+    const TBL_PRESETS = {
+    vuota: { cols: ['Colonna 1', 'Colonna 2', 'Colonna 3'], rows: 2, layout: 'rows', sub: '' },
+    orari: { cols: ['Giorno', 'Corsi', 'Nuoto libero'], rows: 3, layout: 'rows', sub: '' },
+    corso: { cols: ['Lunedì', 'Martedì', 'Mercoledì', 'Giovedì', 'Venerdì', 'Sabato'], rows: 1, layout: 'grid', sub: "(lezione 45')" },
+    tariffe: { cols: ['Servizio', 'Prezzo'], rows: 3, layout: 'rows', sub: '' }
+    };
     function normalizeTablesDraft(arr) {
-    return getNoticeTables({ tables: arr }).map(t => ({ title: t.title || '', note: t.note || '', cols: t.cols.map(String), rows: t.rows.map(r => ({ c: t.cols.map((_, i) => String((r.c || [])[i] == null ? '' : r.c[i])) })) }));
+    return getNoticeTables({ tables: arr }).map(t => ({
+    title: t.title || '', sub: t.sub || '', note: t.note || '', layout: t.layout === 'grid' ? 'grid' : 'rows', accent: NT_ACCENTS.includes(t.accent) ? t.accent : 'blue',
+    cols: t.cols.map(String), rows: t.rows.map(r => ({ c: t.cols.map((_, i) => String((r.c || [])[i] == null ? '' : r.c[i])) }))
+    }));
     }
     function collectTables() {
     return tablesDraft.map(t => ({
-    title: t.title.trim(), note: t.note.trim(), cols: t.cols.map(c => c.trim()),
-    rows: t.rows.map(r => ({ c: t.cols.map((_, i) => String(r.c[i] || '').trim()) })).filter(r => r.c.some(x => x))
+    title: t.title.trim(), sub: t.sub.trim(), note: ntLines(t.note).join('\n'), layout: t.layout, accent: t.accent,
+    cols: t.cols.map(c => c.trim()),
+    rows: t.rows.map(r => ({ c: t.cols.map((_, i) => ntLines(r.c[i]).join('\n')) })).filter(r => r.c.some(x => x))
     })).filter(t => t.rows.length && t.cols.some(c => c));
     }
     function renderTablesEditor() {
     const box = document.getElementById('tablesEditor'); if (!box) return;
-    const inp = 'class="w-full min-w-[7rem] border border-gray-300 rounded-md p-1.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-white"';
+    const sel = (k, ti, v, opts) => `<select data-k="${k}" data-t="${ti}" class="text-xs border border-gray-300 rounded-lg px-2 py-1.5 bg-white">${opts.map(o => `<option value="${o[0]}"${o[0] === v ? ' selected' : ''}>${o[1]}</option>`).join('')}</select>`;
+    const cellCls = 'class="w-full min-w-[6.5rem] border border-gray-300 rounded-md p-1.5 text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-white resize-none"';
     box.innerHTML = tablesDraft.map((t, ti) => `
     <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-2">
     <div class="flex items-center gap-2">
-    <input type="text" data-k="title" data-t="${ti}" value="${escTbl(t.title)}" placeholder="Titolo tabella (es. Dicembre 2026)" class="flex-1 border border-gray-300 rounded-lg p-2 text-sm font-semibold focus:ring-2 focus:ring-blue-500 outline-none bg-white">
+    <input type="text" data-k="title" data-t="${ti}" value="${escTbl(t.title)}" placeholder="Titolo (es. Scuola Nuoto Bambini e Ragazzi)" class="flex-1 min-w-0 border border-gray-300 rounded-lg p-2 text-sm font-semibold focus:ring-2 focus:ring-blue-500 outline-none bg-white">
+    <input type="text" data-k="sub" data-t="${ti}" value="${escTbl(t.sub)}" placeholder="(lezione 45')" class="w-28 border border-gray-300 rounded-lg p-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none bg-white">
     <button type="button" data-act="deltable" data-t="${ti}" class="text-xs text-red-600 font-bold bg-red-50 border border-red-200 hover:bg-red-100 px-2.5 py-2 rounded-lg shrink-0">Elimina</button>
+    </div>
+    <div class="flex flex-wrap gap-2">
+    ${sel('layout', ti, t.layout, [['rows', 'Stile: righe (prima colonna = etichetta)'], ['grid', 'Stile: griglia (giorni in colonna)']])}
+    ${sel('accent', ti, t.accent, [['blue', 'Colore: blu'], ['green', 'Colore: verde'], ['orange', 'Colore: arancio'], ['violet', 'Colore: viola']])}
     </div>
     <div class="overflow-x-auto">
     <table class="border-separate" style="border-spacing:4px"><thead><tr>
-    ${t.cols.map((c, ci) => `<th class="align-top"><div class="flex items-center gap-1"><input type="text" data-k="col" data-t="${ti}" data-c="${ci}" value="${escTbl(c)}" placeholder="Intestazione" class="w-full min-w-[7rem] border border-blue-300 bg-blue-50 rounded-md p-1.5 text-sm font-semibold focus:ring-2 focus:ring-blue-500 outline-none">${t.cols.length > 1 ? `<button type="button" data-act="delcol" data-t="${ti}" data-c="${ci}" title="Rimuovi colonna" class="text-slate-400 hover:text-red-600 text-sm px-1">✕</button>` : ''}</div></th>`).join('')}
+    ${t.cols.map((c, ci) => `<th class="align-top"><div class="flex items-center gap-1"><input type="text" data-k="col" data-t="${ti}" data-c="${ci}" value="${escTbl(c)}" placeholder="Intestazione" class="w-full min-w-[6.5rem] border border-blue-300 bg-blue-50 rounded-md p-1.5 text-sm font-semibold focus:ring-2 focus:ring-blue-500 outline-none">${t.cols.length > 1 ? `<button type="button" data-act="delcol" data-t="${ti}" data-c="${ci}" title="Rimuovi colonna" class="text-slate-400 hover:text-red-600 text-sm px-1">✕</button>` : ''}</div></th>`).join('')}
     <th></th></tr></thead><tbody>
-    ${t.rows.map((r, ri) => `<tr>${t.cols.map((_, ci) => `<td><input type="text" data-k="cell" data-t="${ti}" data-r="${ri}" data-c="${ci}" value="${escTbl(r.c[ci])}" ${inp}></td>`).join('')}<td>${t.rows.length > 1 ? `<button type="button" data-act="delrow" data-t="${ti}" data-r="${ri}" title="Rimuovi riga" class="text-slate-400 hover:text-red-600 text-sm px-1">✕</button>` : ''}</td></tr>`).join('')}
+    ${t.rows.map((r, ri) => `<tr>${t.cols.map((_, ci) => `<td><textarea rows="${Math.min(6, Math.max(2, ntLines(r.c[ci]).length))}" data-k="cell" data-t="${ti}" data-r="${ri}" data-c="${ci}" ${cellCls}>${escTbl(r.c[ci])}</textarea></td>`).join('')}<td class="align-top">${t.rows.length > 1 ? `<button type="button" data-act="delrow" data-t="${ti}" data-r="${ri}" title="Rimuovi riga" class="text-slate-400 hover:text-red-600 text-sm px-1">✕</button>` : ''}</td></tr>`).join('')}
     </tbody></table>
     </div>
+    <div class="text-[11px] text-slate-400">In ogni cella vai a capo per aggiungere un altro orario (una riga = un orario).</div>
     <div class="flex flex-wrap gap-2">
     <button type="button" data-act="addrow" data-t="${ti}" class="text-xs text-blue-600 font-bold bg-blue-100 hover:bg-blue-200 px-3 py-1.5 rounded-full">+ Riga</button>
     <button type="button" data-act="addcol" data-t="${ti}" class="text-xs text-blue-600 font-bold bg-blue-100 hover:bg-blue-200 px-3 py-1.5 rounded-full">+ Colonna</button>
     </div>
-    <input type="text" data-k="note" data-t="${ti}" value="${escTbl(t.note)}" placeholder="Nota sotto la tabella (opzionale)" class="w-full border border-gray-300 rounded-lg p-2 text-xs focus:ring-2 focus:ring-blue-500 outline-none bg-white">
+    <textarea data-k="note" data-t="${ti}" rows="3" placeholder="Sotto la tabella (opzionale), una riga per voce. Es.&#10;1 Periodo&#10;Monosettimanale | € 210,00&#10;Bisettimanale | € 350,00" class="w-full border border-gray-300 rounded-lg p-2 text-xs focus:ring-2 focus:ring-blue-500 outline-none bg-white">${escTbl(t.note)}</textarea>
     </div>`).join('');
     }
     (function initTablesEditor() {
@@ -3928,12 +4037,12 @@
     if (!box || !add) return;
     add.addEventListener('click', () => {
     const p = TBL_PRESETS[document.getElementById('tblPreset').value] || TBL_PRESETS.vuota;
-    tablesDraft.push({ title: '', note: '', cols: [...p.cols], rows: Array.from({ length: p.rows }, () => ({ c: p.cols.map(() => '') })) });
+    tablesDraft.push({ title: '', sub: p.sub, note: '', layout: p.layout, accent: 'blue', cols: [...p.cols], rows: Array.from({ length: p.rows }, () => ({ c: p.cols.map(() => '') })) });
     renderTablesEditor();
     });
     box.addEventListener('input', e => {
     const el = e.target; const k = el.dataset.k; if (!k) return; const t = tablesDraft[+el.dataset.t]; if (!t) return;
-    if (k === 'title') t.title = el.value; else if (k === 'note') t.note = el.value;
+    if (k === 'title' || k === 'sub' || k === 'note' || k === 'layout' || k === 'accent') t[k] = el.value;
     else if (k === 'col') t.cols[+el.dataset.c] = el.value;
     else if (k === 'cell') t.rows[+el.dataset.r].c[+el.dataset.c] = el.value;
     });
