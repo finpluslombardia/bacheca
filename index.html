@@ -723,6 +723,72 @@
     html.lg-lock body { overscroll-behavior: none; }
 
     /* ---- Pillola "Nuovo": vetro rosa lucido ---- */
+    /* ---- Orari speciali (admin): liquid glass ---- */
+    .sp-wrap { padding: 1rem; border-radius: 1.25rem; background: linear-gradient(180deg, rgba(168,85,247,.10), rgba(99,102,241,.06)); border: 1px solid rgba(168,85,247,.22); box-shadow: inset 0 1px 0 rgba(255,255,255,.6); }
+    .sp-h { font-weight: 700; color: #6b21a8; margin-bottom: .25rem; }
+    .sp-sub { font-size: .78rem; color: #7e22ce; margin-bottom: .8rem; }
+    .sp-add { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .6rem; margin-bottom: .9rem; }
+    .sp-addf { display: flex; flex-direction: column; gap: .2rem; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #7e22ce; }
+    .sp-addf em { font-style: normal; font-weight: 500; text-transform: none; opacity: .7; }
+    .sp-addf input { font-size: .85rem; padding: .45rem .6rem; border-radius: .8rem; border: 1px solid rgba(168,85,247,.3); background: rgba(255,255,255,.7); color: #1e1b4b; outline: none; font-weight: 500; text-transform: none; }
+    .sp-addf input:focus { box-shadow: 0 0 0 2px rgba(168,85,247,.4); }
+    .sp-addbtn { display: inline-flex; align-items: center; gap: .35rem; padding: .55rem 1rem; border-radius: 999px; background: linear-gradient(180deg, #a855f7, #7e22ce); color: #fff; font-weight: 700; font-size: .85rem; box-shadow: 0 4px 14px rgba(126,34,206,.35), inset 0 1px 0 rgba(255,255,255,.35); }
+    .sp-addbtn:hover { filter: brightness(1.08); }
+    .sp-empty { text-align: center; font-size: .8rem; color: #7e22ce; opacity: .8; padding: 1rem; border: 1px dashed rgba(168,85,247,.35); border-radius: 1rem; }
+    #specialHoursContainer { display: flex; flex-direction: column; gap: .9rem; }
+    .sp-card { border-radius: 1.2rem; overflow: hidden; background: rgba(255,255,255,.55); border: 1px solid rgba(255,255,255,.75); box-shadow: 0 8px 24px rgba(88,28,135,.12), inset 0 1px 0 rgba(255,255,255,.95); -webkit-backdrop-filter: blur(10px) saturate(160%); backdrop-filter: blur(10px) saturate(160%); }
+    .sp-head { display: flex; justify-content: space-between; align-items: center; padding: .65rem .9rem; background: rgba(168,85,247,.13); }
+    .sp-wd { font-size: .66rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: #7e22ce; }
+    .sp-date { font-weight: 700; color: #3b0764; font-size: 1.02rem; line-height: 1.15; }
+    .sp-del { color: #a78bfa; padding: .35rem; border-radius: .6rem; }
+    .sp-del:hover { color: #dc2626; background: rgba(220,38,38,.1); }
+    .sp-presets { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; padding: .65rem .9rem 0; }
+    .sp-plabel { font-size: .64rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: #64748b; margin-right: .2rem; }
+    .sp-pill { font-size: .72rem; font-weight: 600; padding: .3rem .75rem; border-radius: 999px; border: 1px solid rgba(124,58,237,.3); background: rgba(255,255,255,.65); color: #6d28d9; box-shadow: inset 0 1px 0 rgba(255,255,255,.9); transition: background .15s, transform .15s; }
+    .sp-pill:hover { background: rgba(124,58,237,.14); transform: translateY(-1px); }
+    .sp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; padding: .7rem .9rem; }
+    @media (max-width: 767px) { .sp-grid { grid-template-columns: 1fr; } }
+    .sp-tile { border-radius: .95rem; background: rgba(255,255,255,.62); border: 1px solid rgba(148,163,184,.28); padding: .6rem .65rem; }
+    .sp-thead { display: flex; justify-content: space-between; align-items: center; margin-bottom: .45rem; gap: .5rem; }
+    .sp-tname { font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #475569; }
+    .sp-switch { display: inline-flex; align-items: center; gap: .35rem; cursor: pointer; }
+    .sp-swtxt { font-size: .62rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: #64748b; }
+    .sp-switch input { -webkit-appearance: none; appearance: none; width: 1.9rem; height: 1.1rem; border-radius: 999px; background: rgba(148,163,184,.55); position: relative; transition: background .2s; flex-shrink: 0; cursor: pointer; margin: 0; }
+    .sp-switch input::after { content: ""; position: absolute; top: 2px; left: 2px; width: .86rem; height: .86rem; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: transform .2s; }
+    .sp-switch input:checked { background: #ef4444; }
+    .sp-switch input:checked::after { transform: translateX(.8rem); }
+    .sp-switch input:checked ~ .sp-swtxt { color: #dc2626; }
+    .sp-tile .slot-row { gap: .3rem; }
+    .sp-tile .slot-row input { background: rgba(255,255,255,.85); border: 1px solid rgba(148,163,184,.4); border-radius: .6rem; width: 6.1rem; }
+    .sp-addslot { display: flex; align-items: center; justify-content: center; gap: .3rem; width: 100%; margin-top: .4rem; padding: .28rem; font-size: .68rem; font-weight: 600; color: #6d28d9; border: 1px dashed rgba(124,58,237,.35); border-radius: .7rem; }
+    .sp-addslot:hover { background: rgba(124,58,237,.08); }
+    .sp-addslot.hidden { display: none; }
+    .sp-corsi { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .55rem; padding: .65rem .9rem; border-top: 1px solid rgba(124,58,237,.14); background: rgba(99,102,241,.06); }
+    .sp-corsi-l { display: flex; align-items: center; gap: .35rem; font-size: .7rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: #4338ca; }
+    .sp-seg { display: inline-flex; padding: 2px; border-radius: 999px; background: rgba(148,163,184,.28); }
+    .sp-seg button { font-size: .72rem; font-weight: 600; padding: .3rem .75rem; border-radius: 999px; color: #475569; transition: background .15s, color .15s; }
+    .sp-seg button.on[data-v="regular"] { background: #16a34a; color: #fff; box-shadow: 0 2px 8px rgba(22,163,74,.35); }
+    .sp-seg button.on[data-v="holiday"] { background: #f97316; color: #fff; box-shadow: 0 2px 8px rgba(249,115,22,.35); }
+    .sp-seg button.on[data-v="suspended"] { background: #ef4444; color: #fff; box-shadow: 0 2px 8px rgba(239,68,68,.35); }
+    html.dark .sp-wrap { background: linear-gradient(180deg, rgba(168,85,247,.16), rgba(99,102,241,.08)); border-color: rgba(192,132,252,.28); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+    html.dark .sp-h { color: #e9d5ff; } html.dark .sp-sub { color: #c4b5fd; }
+    html.dark .sp-addf { color: #d8b4fe; }
+    html.dark .sp-addf input { background: rgba(255,255,255,.08); color: #f1f5f9; border-color: rgba(192,132,252,.35); color-scheme: dark; }
+    html.dark .sp-empty { color: #d8b4fe; border-color: rgba(192,132,252,.35); }
+    html.dark .sp-card { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14); box-shadow: 0 8px 24px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.1); }
+    html.dark .sp-head { background: rgba(168,85,247,.2); }
+    html.dark .sp-wd { color: #d8b4fe; } html.dark .sp-date { color: #f5f3ff; }
+    html.dark .sp-plabel { color: #94a3b8; }
+    html.dark .sp-pill { background: rgba(255,255,255,.08); color: #e9d5ff; border-color: rgba(192,132,252,.35); box-shadow: none; }
+    html.dark .sp-pill:hover { background: rgba(192,132,252,.2); }
+    html.dark .sp-tile { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.12); }
+    html.dark .sp-tname { color: #cbd5e1; } html.dark .sp-swtxt { color: #94a3b8; }
+    html.dark .sp-tile .slot-row input { background: rgba(255,255,255,.1); color: #f1f5f9; border-color: rgba(255,255,255,.18); color-scheme: dark; }
+    html.dark .sp-addslot { color: #d8b4fe; border-color: rgba(192,132,252,.4); }
+    html.dark .sp-corsi { background: rgba(99,102,241,.12); border-top-color: rgba(192,132,252,.2); }
+    html.dark .sp-corsi-l { color: #c7d2fe; }
+    html.dark .sp-seg { background: rgba(255,255,255,.12); } html.dark .sp-seg button { color: #cbd5e1; }
+
     /* ---- Calendario pianificato dei corsi ---- */
     .cal-box { margin-top: .9rem; padding: .65rem .85rem .75rem; border-radius: 1rem; background: rgba(99,102,241,.08); border: 1px solid rgba(99,102,241,.18); text-align: left; }
     .cal-title { display: flex; align-items: center; gap: .4rem; font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #4f46e5; margin-bottom: .25rem; }
@@ -1807,7 +1873,7 @@
     </label>
     <label class="flex items-center gap-2 cursor-pointer">
     <input type="radio" name="corsiStatus" value="holiday" class="text-indigo-600 focus:ring-indigo-500 w-4 h-4">
-    <span class="text-sm font-medium text-gray-700">In pausa per festività</span>
+    <span class="text-sm font-medium text-gray-700">In pausa</span>
     </label>
     <label class="flex items-center gap-2 cursor-pointer">
     <input type="radio" name="corsiStatus" value="suspended" class="text-indigo-600 focus:ring-indigo-500 w-4 h-4">
@@ -1834,15 +1900,15 @@
     </div>
 
     <!-- Orari Speciali (NEW) -->
-    <div class="border-t border-purple-100 bg-purple-50 p-4 rounded-lg mt-4">
-    <h4 class="font-bold text-purple-800 mb-2 flex items-center gap-2">
+    <div class="sp-wrap mt-4">
+    <h4 class="sp-h flex items-center gap-2">
     <i data-lucide="calendar-clock" class="w-4 h-4"></i> Giorni con Orari Speciali
     </h4>
-    <p class="text-xs text-purple-600 mb-3">Definisci orari specifici per singole date (es. 24 Dicembre mezza giornata). Questi orari hanno priorità su quelli settimanali.</p>
-    
-    <div class="flex gap-2 mb-3">
-    <input type="date" id="newSpecialHourDate" class="border border-purple-200 rounded px-2 py-1 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500">
-    <button onclick="addSpecialHourDate()" class="bg-purple-600 hover:bg-purple-700 text-white px-3 py-1 rounded text-sm font-bold">Configura Data</button>
+    <p class="sp-sub">Scegli un giorno (o un periodo) e imposta gli orari con un tocco. Questi orari hanno priorità su quelli settimanali.</p>
+    <div class="sp-add">
+    <label class="sp-addf"><span>Dal giorno</span><input type="date" id="newSpecialHourDate"></label>
+    <label class="sp-addf"><span>Al giorno <em>(opzionale)</em></span><input type="date" id="newSpecialHourDateTo"></label>
+    <button type="button" onclick="addSpecialHourDate()" class="sp-addbtn"><i data-lucide="plus" class="w-4 h-4"></i> Configura</button>
     </div>
     <div id="specialHoursContainer" class="space-y-4">
     <!-- Cards generated via JS -->
@@ -3407,7 +3473,7 @@
     html = `<span class="status-dot-green"></span> <span class="font-bold text-green-400">REGOLARI</span>`;
     classes = `${baseClasses} bg-green-900/30 border-green-700/50 text-green-400`;
     } else if (status === 'holiday') {
-    html = `<span class="status-dot-orange"></span> <span class="font-bold text-orange-400">PAUSA FESTIVITÀ</span>`;
+    html = `<span class="status-dot-orange"></span> <span class="font-bold text-orange-400">IN PAUSA</span>`;
     classes = `${baseClasses} bg-orange-900/30 border-orange-700/50 text-orange-400`;
     } else { // suspended
     html = `<span class="status-dot-red"></span> <span class="font-bold text-red-400">SOSPESI</span>`;
@@ -3535,8 +3601,8 @@
     } else if(status === 'holiday') {
     content = `<div class="text-center py-6">
     <div class="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto mb-4"><i data-lucide="calendar-off" class="w-8 h-8 text-orange-600"></i></div>
-    <h4 class="text-xl font-bold text-orange-700 mb-2">In Pausa per Festività</h4>
-    <p class="text-gray-600 text-sm">Le attività didattiche sono momentaneamente sospese per la pausa festiva.</p>
+    <h4 class="text-xl font-bold text-orange-700 mb-2">In pausa</h4>
+    <p class="text-gray-600 text-sm">I corsi sono in pausa e riprenderanno secondo il calendario pianificato.</p>
     </div>`;
     } else {
     content = `<div class="text-center py-6">
@@ -3565,7 +3631,7 @@
     const spData = hoursConfig.specialHours[date].corsi;
     let spText = '';
     if(spData.status === 'regular') spText = '<span class="text-green-600 font-bold">Regolari</span>';
-    else if(spData.status === 'holiday') spText = '<span class="text-orange-500 font-bold">In Pausa</span>';
+    else if(spData.status === 'holiday') spText = '<span class="text-orange-500 font-bold">In pausa</span>';
     else spText = '<span class="text-red-500 font-bold">Sospesi</span>';
 
     specialHtml += `
@@ -3878,7 +3944,7 @@
     const val = document.getElementById('newSpecialDate').value;
     if(val && !hoursConfig.specialClosures.includes(val)) {
     // Rimuovi se presente in specialHours per evitare conflitti
-    if(hoursConfig.specialHours[val]) { delete hoursConfig.specialHours[val]; renderSpecialHoursEditor(); }
+    if(hoursConfig.specialHours[val]) { syncSpecialFromDom(); delete hoursConfig.specialHours[val]; renderSpecialHoursEditor(); }
     
     hoursConfig.specialClosures.push(val);
     hoursConfig.specialClosures.sort();
@@ -3892,92 +3958,114 @@
     }
 
     // --- NEW: SPECIAL HOURS EDITOR LOGIC ---
+    // Legge dal DOM gli orari speciali in modifica (cosi' le modifiche non salvate non si perdono quando si ridisegna l'editor)
+    function syncSpecialFromDom() {
+    const cards = document.querySelectorAll('#specialHoursContainer .special-day-card');
+    if (!cards.length) return;
+    const out = {};
+    cards.forEach(card => {
+    const d = card.getAttribute('data-date'); out[d] = {};
+    ['segreteria', 'nuoto', 'vascaEsterna'].forEach(type => {
+    const tc = card.querySelector(`[data-type="${type}"]`);
+    const slots = [];
+    tc.querySelectorAll('.slot-row').forEach(r => { const st = r.querySelector('.slot-start').value, en = r.querySelector('.slot-end').value; if (st && en) slots.push({ start: st, end: en }); });
+    out[d][type] = { active: !tc.querySelector('.special-closed-check').checked, slots };
+    });
+    const cs = card.querySelector('.special-corsi-status'); if (cs) out[d].corsi = { status: cs.value };
+    });
+    hoursConfig.specialHours = out;
+    }
+    const SP_TYPES = [['segreteria', 'Segreteria'], ['nuoto', 'Nuoto Libero'], ['vascaEsterna', 'Vasca Esterna']];
+    const SP_CORSI = [['regular', 'Regolari'], ['holiday', 'In pausa'], ['suspended', 'Sospesi']];
     function renderSpecialHoursEditor() {
     const container = document.getElementById('specialHoursContainer');
     if(!hoursConfig.specialHours) hoursConfig.specialHours = {};
     const sortedDates = Object.keys(hoursConfig.specialHours).sort();
-    
+    if (!sortedDates.length) { container.innerHTML = '<div class="sp-empty">Nessun giorno speciale. Scegli una data qui sopra per iniziare.</div>'; return; }
     container.innerHTML = sortedDates.map(date => {
     const dayConfig = hoursConfig.specialHours[date];
-    // Unique ID per gli accordion
     const uid = `sp_${date}`;
-    
-    // Helper per generare editor per un tipo (es. segreteria)
-    const renderTypeEditor = (type, label, data) => {
-    let slotsHtml = '';
-    if(data.slots) {
-    data.slots.forEach(s => slotsHtml += createSlotHtml(s.start, s.end));
-    }
+    const cst = (dayConfig.corsi && dayConfig.corsi.status) || 'regular';
+    const wd = new Date(date + 'T12:00:00').toLocaleDateString('it-IT', { weekday: 'long' });
+    const tile = ([type, label]) => {
+    const data = dayConfig[type] || { active: true, slots: [] };
     const subId = `${uid}_${type}`;
-    
-    return `
-    <div class="bg-white p-2 rounded border border-gray-100 mb-2" data-type="${type}" id="${subId}">
-    <div class="flex justify-between items-center mb-1">
-    <span class="text-xs font-bold uppercase text-gray-500">${label}</span>
-    <div class="flex items-center gap-1">
-    <input type="checkbox" class="special-closed-check w-3 h-3 text-red-600 rounded" ${!data.active ? 'checked' : ''} onchange="toggleDayStatus('${subId}', this.checked)">
-    <label class="text-[10px] text-red-600 font-bold uppercase">Chiuso</label>
-    </div>
-    </div>
-    <div class="slots-container space-y-1 ${!data.active ? 'opacity-50 pointer-events-none' : ''}">
-    ${slotsHtml}
-    </div>
-    <button onclick="addSlot('${subId}')" class="mt-1 text-[10px] bg-gray-100 text-gray-600 px-2 py-0.5 rounded hover:bg-gray-200 flex items-center gap-1 w-full justify-center ${!data.active ? 'hidden' : ''}" id="btn_add_${subId}">
-    <i data-lucide="plus" class="w-3 h-3"></i> Aggiungi Fascia
-    </button>
+    const slotsHtml = (data.slots || []).map(sl => createSlotHtml(sl.start, sl.end)).join('');
+    return `<div class="sp-tile" data-type="${type}" id="${subId}">
+    <div class="sp-thead"><span class="sp-tname">${label}</span>
+    <label class="sp-switch" title="Chiuso tutto il giorno"><input type="checkbox" class="special-closed-check" ${!data.active ? 'checked' : ''} onchange="toggleDayStatus('${subId}', this.checked)"><span class="sp-swtxt">Chiuso</span></label></div>
+    <div class="slots-container space-y-1 ${!data.active ? 'opacity-50 pointer-events-none' : ''}">${slotsHtml}</div>
+    <button type="button" onclick="addSlot('${subId}')" class="sp-addslot ${!data.active ? 'hidden' : ''}" id="btn_add_${subId}"><i data-lucide="plus" class="w-3 h-3"></i> Aggiungi fascia</button>
     </div>`;
     };
-
-    return `
-    <div class="special-day-card bg-white rounded-lg shadow-sm border border-purple-200 overflow-hidden" data-date="${date}">
-    <div class="bg-purple-100 px-3 py-2 flex justify-between items-center">
-    <span class="font-bold text-purple-900 text-sm">${new Date(date).toLocaleDateString('it-IT')}</span>
-    <button onclick="removeSpecialHourDate('${date}')" class="text-purple-400 hover:text-red-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
-    </div>
-    <div class="p-3 grid grid-cols-1 md:grid-cols-3 gap-2 bg-purple-50/50">
-    ${renderTypeEditor('segreteria', 'Segreteria', dayConfig.segreteria || {active:true, slots:[]})}
-    ${renderTypeEditor('nuoto', 'Nuoto Libero', dayConfig.nuoto || {active:true, slots:[]})}
-    ${renderTypeEditor('vascaEsterna', 'Vasca Esterna', dayConfig.vascaEsterna || {active:true, slots:[]})}
-    </div>
-    <div class="px-3 py-2 border-t border-purple-100 bg-purple-50 flex justify-between items-center">
-    <span class="text-xs font-bold uppercase text-indigo-700 flex items-center gap-1"><i data-lucide="users" class="w-4 h-4"></i> Stato Corsi:</span>
-    <select class="special-corsi-status border border-purple-200 rounded px-2 py-1 text-xs font-medium text-gray-700 outline-none focus:ring-2 focus:ring-purple-500 bg-white shadow-sm">
-    <option value="regular" ${(!dayConfig.corsi || dayConfig.corsi.status === 'regular') ? 'selected' : ''}>Regolari</option>
-    <option value="holiday" ${(dayConfig.corsi && dayConfig.corsi.status === 'holiday') ? 'selected' : ''}>Pausa Festività</option>
-    <option value="suspended" ${(dayConfig.corsi && dayConfig.corsi.status === 'suspended') ? 'selected' : ''}>Sospesi</option>
-    </select>
-    </div>
+    return `<div class="special-day-card sp-card" data-date="${date}">
+    <div class="sp-head"><div><div class="sp-wd">${wd}</div><div class="sp-date">${new Date(date + 'T12:00:00').toLocaleDateString('it-IT')}</div></div>
+    <button type="button" onclick="removeSpecialHourDate('${date}')" class="sp-del" title="Rimuovi giorno"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>
+    <div class="sp-presets"><span class="sp-plabel">Imposta rapido</span>
+    <button type="button" class="sp-pill" onclick="applySpecialPreset('${date}','closed')">Tutto chiuso</button>
+    <button type="button" class="sp-pill" onclick="applySpecialPreset('${date}','half')">Mezza giornata 9–13</button>
+    <button type="button" class="sp-pill" onclick="applySpecialPreset('${date}','regular')">Orario normale</button></div>
+    <div class="sp-grid">${SP_TYPES.map(tile).join('')}</div>
+    <div class="sp-corsi"><span class="sp-corsi-l"><i data-lucide="users" class="w-4 h-4"></i> Corsi</span>
+    <div class="sp-seg">${SP_CORSI.map(([v, l]) => `<button type="button" data-v="${v}" class="${cst === v ? 'on' : ''}" onclick="setSpecialCorsi(this,'${v}')">${l}</button>`).join('')}</div>
+    <select class="special-corsi-status hidden">${SP_CORSI.map(([v, l]) => `<option value="${v}" ${cst === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
     </div>`;
     }).join('');
     lucide.createIcons();
     }
+    window.setSpecialCorsi = function(btn, v) {
+    const card = btn.closest('.special-day-card');
+    card.querySelector('.special-corsi-status').value = v;
+    card.querySelectorAll('.sp-seg button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+    };
+    window.applySpecialPreset = function(date, kind) {
+    syncSpecialFromDom();
+    const d = hoursConfig.specialHours[date]; if (!d) return;
+    if (kind === 'closed') {
+    SP_TYPES.forEach(([t]) => d[t] = { active: false, slots: [] });
+    d.corsi = { status: 'holiday' };
+    } else if (kind === 'half') {
+    d.segreteria = { active: true, slots: [{ start: '09:00', end: '13:00' }] };
+    d.nuoto = { active: true, slots: [{ start: '09:00', end: '13:00' }] };
+    d.vascaEsterna = { active: false, slots: [] };
+    } else if (kind === 'regular') {
+    const idx = new Date(date + 'T12:00:00').getDay();
+    SP_TYPES.forEach(([t]) => { const w = hoursConfig[t] && hoursConfig[t][idx]; d[t] = w ? JSON.parse(JSON.stringify({ active: !!w.active, slots: w.slots || [] })) : { active: false, slots: [] }; });
+    d.corsi = { status: 'regular' };
+    }
+    renderSpecialHoursEditor();
+    };
 
     function addSpecialHourDate() {
-    const dateVal = document.getElementById('newSpecialHourDate').value;
-    if(!dateVal) return;
-    
-    // Check conflitti
-    if(hoursConfig.specialClosures.includes(dateVal)) {
-    alert("Questa data è già presente nelle Chiusure Straordinarie. Rimuovila da lì se vuoi impostare un orario speciale.");
-    return;
-    }
-    
-    if(!hoursConfig.specialHours[dateVal]) {
-    // Init default empty structure con fallback stato corsi ereditato dalle impostazioni globali
+    if(!hoursConfig.specialHours) hoursConfig.specialHours = {};
+    const from = document.getElementById('newSpecialHourDate').value;
+    let to = document.getElementById('newSpecialHourDateTo').value || from;
+    if(!from) return;
+    if (to < from) to = from;
+    syncSpecialFromDom();
     const globalCorsiStatus = hoursConfig.corsi ? hoursConfig.corsi.status : 'regular';
-    hoursConfig.specialHours[dateVal] = {
-    segreteria: { active: true, slots: [{start:"09:00", end:"13:00"}] }, // default mezza giornata
-    nuoto: { active: true, slots: [{start:"09:00", end:"13:00"}] },
+    const skipped = []; let added = 0; let guard = 0;
+    for (let cur = new Date(from + 'T12:00:00'); guard < 62; cur.setDate(cur.getDate() + 1), guard++) {
+    const key = cur.getFullYear() + '-' + String(cur.getMonth() + 1).padStart(2, '0') + '-' + String(cur.getDate()).padStart(2, '0');
+    if (key > to) break;
+    if ((hoursConfig.specialClosures || []).includes(key)) { skipped.push(new Date(key + 'T12:00:00').toLocaleDateString('it-IT')); continue; }
+    if (hoursConfig.specialHours[key]) continue;
+    hoursConfig.specialHours[key] = {
+    segreteria: { active: true, slots: [{ start: '09:00', end: '13:00' }] },
+    nuoto: { active: true, slots: [{ start: '09:00', end: '13:00' }] },
     vascaEsterna: { active: false, slots: [] },
-    corsi: { status: globalCorsiStatus } // Aggiunto stato corsi programmato
+    corsi: { status: globalCorsiStatus }
     };
-    renderSpecialHoursEditor();
+    added++;
     }
-    document.getElementById('newSpecialHourDate').value = '';
+    if (skipped.length) alert('Queste date sono già nelle Chiusure Straordinarie e sono state saltate: ' + skipped.join(', ') + '. Rimuovile da lì se vuoi impostare un orario speciale.');
+    renderSpecialHoursEditor();
+    document.getElementById('newSpecialHourDate').value = ''; document.getElementById('newSpecialHourDateTo').value = '';
     }
 
     function removeSpecialHourDate(date) {
     if(confirm("Rimuovere gli orari speciali per questa data?")) {
+    syncSpecialFromDom();
     delete hoursConfig.specialHours[date];
     renderSpecialHoursEditor();
     }
